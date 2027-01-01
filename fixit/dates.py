@@ -1,8 +1,9 @@
 """Date-related calculations."""
 
 import re
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 from typing import Optional, Union
+from sys import exit as sys_exit
 
 
 def add_days(value: str, days: int) -> str:
@@ -77,3 +78,16 @@ def days_until(target_date: str, today: Optional[Union[date, str]] = None) -> in
 def weekday_name(value):
     d = date.fromisoformat(value)
     return d.strftime("%A")
+
+def date_difference(date_1, date_2):
+
+    try:
+        start_date = datetime.strptime(str(date_1), "%d/%m/%Y")
+        end_date = datetime.strptime(str(date_2), "%d/%m/%Y")
+    except ValueError:
+        print("Invalid Args, format is DD/MM/YYYY")
+        sys_exit(1)
+
+    return abs((end_date-start_date).days)
+
+   
