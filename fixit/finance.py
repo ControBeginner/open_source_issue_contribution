@@ -156,3 +156,37 @@ def calculate_sip(
         "value": value_rounded,
         "gain": gain_rounded,
     }
+
+
+def calculate_future_cost(
+    amount: float,
+    rate: float,
+    years: float,
+) -> float:
+    """Calculate future cost of a present amount.
+
+    Args:
+        amount: Current amount, which must not be negative.
+        rate: Annual inflation rate as a percent, which must not be negative.
+        years: Investment duration in years, which must not be negative.
+
+    Returns:
+        Future cost rounded to two decimal places.
+    """
+
+    for name, value in (
+        ("amount", amount),
+        ("rate", rate),
+        ("years", years),
+    ):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"Error: {name} must be a number, got {value!r}")
+
+        if not math.isfinite(value):
+            raise ValueError(f"Error: {name} must be finite, got {value!r}")
+
+        if value < 0:
+            raise ValueError(f"Error: {name} must not be negative")
+        
+    future_cost = amount * (1 + rate / 100) ** years
+    return round(future_cost, 2)
